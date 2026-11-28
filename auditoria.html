@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoría semanal · CalenDay</title>
+</head>
+<body>
+
+  <header id="encabezado">
+    <a href="inicio.html" id="logo">CalenDay.</a>
+
+    <form role="search" id="busqueda">
+      <label for="buscar" hidden>Buscar en tu semana</label>
+      <input type="search" id="buscar" name="buscar" placeholder="Buscar en tu semana...">
+    </form>
+
+    <time id="rango-semana">23 nov – 29 nov 2026</time>
+
+    <div id="usuario">
+      <span id="usuario-iniciales">FB</span>
+      <span id="usuario-nombre">Felix Beltrán</span>
+      <small>Mi espacio personal</small>
+    </div>
+  </header>
+
+  <aside id="menu-lateral">
+    <nav aria-label="Mi semana">
+      <h2>Mi semana</h2>
+      <ul>
+        <li><a href="inicio.html">Inicio</a></li>
+          <li><a href="perfil.html" aria-current="page">Perfil</a></li>
+          <li><a href="proposito.html">Propósito</a></li>
+          <li><a href="actividades.html">Actividades</a></li>
+          <li><a href="auditoria.html">Auditoría</a></li>
+          <li><a href="revision.html">Revisión</a></li>
+      </ul>
+    </nav>
+
+    <section id="lema">
+      <h3>Tu tiempo, con intención.</h3>
+      <p>Un pequeño paso cada día también es avanzar.</p>
+    </section>
+
+    <button type="button" id="cerrar-sesion">Cerrar sesión</button>
+  </aside>
+
+  <main id="contenido">
+    <p class="paso">Paso 4 de 5 · Tu semana con intención</p>
+    <h1>Auditoría semanal</h1>
+    <p class="subtitulo">Observa tu tiempo con curiosidad, no con exigencia.</p>
+
+    <section id="auditoria">
+      <h2>Resumen por categoría</h2>
+      <p>¿Qué quieres mantener y qué necesita un poco más de espacio?</p>
+
+      <form id="form-auditoria" novalidate>
+        <fieldset class="categoria" id="cat-crecimiento">
+          <legend>A · Crecimiento personal</legend>
+          <dl>
+            <dt>Min planeados</dt><dd id="crecimiento-planeados">0</dd>
+            <dt>Min registrados</dt><dd id="crecimiento-registrados">0</dd>
+          </dl>
+
+          <p>Para la próxima semana</p>
+          <label><input type="radio" name="decision-crecimiento" value="mantener" checked> Mantener</label>
+          <label><input type="radio" name="decision-crecimiento" value="reducir"> Reducir</label>
+          <label><input type="radio" name="decision-crecimiento" value="eliminar"> Eliminar</label>
+
+          <div id="meta-crecimiento" hidden>
+            <label for="meta-crecimiento-min">Meta (minutos)</label>
+            <input type="number" id="meta-crecimiento-min" name="meta-crecimiento" min="0">
+          </div>
+        </fieldset>
+
+        <fieldset class="categoria" id="cat-trabajo">
+          <legend>B · Trabajo y proyectos</legend>
+          <dl>
+            <dt>Min planeados</dt><dd id="trabajo-planeados">0</dd>
+            <dt>Min registrados</dt><dd id="trabajo-registrados">0</dd>
+          </dl>
+
+          <p>Para la próxima semana</p>
+          <label><input type="radio" name="decision-trabajo" value="mantener" checked> Mantener</label>
+          <label><input type="radio" name="decision-trabajo" value="reducir"> Reducir</label>
+          <label><input type="radio" name="decision-trabajo" value="eliminar"> Eliminar</label>
+
+          <div id="meta-trabajo" hidden>
+            <label for="meta-trabajo-min">Meta (minutos)</label>
+            <input type="number" id="meta-trabajo-min" name="meta-trabajo" min="0">
+          </div>
+        </fieldset>
+
+        <fieldset class="categoria" id="cat-bienestar">
+          <legend>C · Bienestar</legend>
+          <dl>
+            <dt>Min planeados</dt><dd id="bienestar-planeados">0</dd>
+            <dt>Min registrados</dt><dd id="bienestar-registrados">0</dd>
+          </dl>
+
+          <p>Para la próxima semana</p>
+          <label><input type="radio" name="decision-bienestar" value="mantener" checked> Mantener</label>
+          <label><input type="radio" name="decision-bienestar" value="reducir"> Reducir</label>
+          <label><input type="radio" name="decision-bienestar" value="eliminar"> Eliminar</label>
+
+          <div id="meta-bienestar" hidden>
+            <label for="meta-bienestar-min">Meta (minutos)</label>
+            <input type="number" id="meta-bienestar-min" name="meta-bienestar" min="0">
+          </div>
+        </fieldset>
+
+        <div id="mensajes-auditoria" role="alert" aria-live="polite"></div>
+
+        <button type="submit" id="guardar-auditoria">Guardar auditoría</button>
+        <a href="revision.html" id="siguiente">Siguiente: Revisión →</a>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>
