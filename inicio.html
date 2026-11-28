@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio · CalenDay</title>
+</head>
+<body>
+
+  <header id="encabezado">
+    <a href="inicio.html" id="logo">CalenDay.</a>
+
+    <form role="search" id="busqueda">
+      <label for="buscar" hidden>Buscar en tu semana</label>
+      <input type="search" id="buscar" name="buscar" placeholder="Buscar en tu semana...">
+    </form>
+
+    <time id="rango-semana">23 nov – 29 nov 2026</time>
+
+    <div id="usuario">
+      <span id="usuario-iniciales">FB</span>
+      <span id="usuario-nombre">Felix Beltrán</span>
+      <small>Mi espacio personal</small>
+    </div>
+  </header>
+
+  <aside id="menu-lateral">
+    <nav aria-label="Mi semana">
+      <h2>Mi semana</h2>
+      <ul>
+          <li><a href="inicio.html">Inicio</a></li>
+          <li><a href="perfil.html" aria-current="page">Perfil</a></li>
+          <li><a href="proposito.html">Propósito</a></li>
+          <li><a href="actividades.html">Actividades</a></li>
+          <li><a href="auditoria.html">Auditoría</a></li>
+          <li><a href="revision.html">Revisión</a></li>
+    </nav>
+
+    <section id="lema">
+      <h3>Tu tiempo, con intención.</h3>
+      <p>Un pequeño paso cada día también es avanzar.</p>
+    </section>
+
+    <button type="button" id="cerrar-sesion">Cerrar sesión</button>
+  </aside>
+
+  <main id="contenido">
+    <p class="paso">Un poco de intención, cada día</p>
+    <h1>Tu semana empieza contigo, <span id="saludo-nombre">Felix Beltrán</span>.</h1>
+    <p class="subtitulo">No se trata de hacer más. Se trata de hacer espacio para lo que importa.</p>
+
+    <section id="proposito-semanal">
+      <h2>Tu propósito semanal</h2>
+      <blockquote id="texto-proposito">
+        <p>“Tu semana tiene espacio para lo que de verdad importa. Define tu propósito para empezar.”</p>
+      </blockquote>
+      <a href="proposito.html" id="revisar-proposito">Revisar mi propósito →</a>
+    </section>
+
+    <section id="metricas" aria-label="Resumen de la semana">
+      <article id="metrica-prioridades">
+        <h3>Prioridades definidas</h3>
+        <p><strong id="valor-prioridades">00</strong> / 4</p>
+        <small>Tu brújula para esta semana</small>
+      </article>
+
+      <article id="metrica-planeado">
+        <h3>Tiempo planeado</h3>
+        <p><strong id="valor-planeado">0</strong> horas</p>
+        <small id="detalle-planeado">0 actividades con intención</small>
+      </article>
+
+      <article id="metrica-registrado">
+        <h3>Tiempo registrado</h3>
+        <p><strong id="valor-registrado">0</strong> horas</p>
+        <small>Cada momento cuenta</small>
+      </article>
+
+      <article id="metrica-recorrido">
+        <h3>Tu recorrido semanal</h3>
+        <p><strong id="valor-recorrido">1</strong> / 5 pasos</p>
+        <small>Vas construyendo tu semana</small>
+      </article>
+    </section>
+  </main>
+
+</body>
+</html>
