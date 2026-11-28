@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revisión semanal · CalenDay</title>
+</head>
+<body>
+
+  <header id="encabezado">
+    <a href="inicio.html" id="logo">CalenDay.</a>
+
+    <form role="search" id="busqueda">
+      <label for="buscar" hidden>Buscar en tu semana</label>
+      <input type="search" id="buscar" name="buscar" placeholder="Buscar en tu semana...">
+    </form>
+
+    <time id="rango-semana">23 nov – 29 nov 2026</time>
+
+    <div id="usuario">
+      <span id="usuario-iniciales">FB</span>
+      <span id="usuario-nombre">Felix Beltrán</span>
+      <small>Mi espacio personal</small>
+    </div>
+  </header>
+
+  <aside id="menu-lateral">
+    <nav aria-label="Mi semana">
+      <h2>Mi semana</h2>
+      <ul>
+        <li><a href="inicio.html">Inicio</a></li>
+          <li><a href="perfil.html" aria-current="page">Perfil</a></li>
+          <li><a href="proposito.html">Propósito</a></li>
+          <li><a href="actividades.html">Actividades</a></li>
+          <li><a href="auditoria.html">Auditoría</a></li>
+          <li><a href="revision.html">Revisión</a></li>
+      </ul>
+    </nav>
+
+    <section id="lema">
+      <h3>Tu tiempo, con intención.</h3>
+      <p>Un pequeño paso cada día también es avanzar.</p>
+    </section>
+
+    <button type="button" id="cerrar-sesion">Cerrar sesión</button>
+  </aside>
+
+  <main id="contenido">
+    <p class="paso">Paso 5 de 5 · Tu semana con intención</p>
+    <h1>Revisión semanal</h1>
+    <p class="subtitulo">Cada semana es una oportunidad para aprender y ajustar.</p>
+
+    <section id="comparacion">
+      <h2>Tu intención frente a tu realidad</h2>
+      <p>Cada minuto cuenta una parte de tu semana.</p>
+
+      <ul id="leyenda">
+        <li>Planeado</li>
+        <li>Registrado</li>
+      </ul>
+
+      <p id="vacio-revision">Agrega tus prioridades y actividades para ver tu revisión.</p>
+
+      <div id="barras-prioridades"></div>
+
+      <div id="mensajes-revision" role="alert" aria-live="polite"></div>
+    </section>
+
+    <section id="reflexion">
+      <h2>Reflexión</h2>
+      <p>¿Qué funcionó? ¿Qué te gustaría hacer diferente la próxima semana?</p>
+
+      <label for="texto-reflexion">Tus aprendizajes y próximos ajustes</label>
+      <textarea id="texto-reflexion" name="reflexion" rows="4"
+                placeholder="Esta semana aprendí que..."></textarea>
+    </section>
+
+    <div id="acciones">
+      <a href="inicio.html" id="volver-inicio">Volver al inicio</a>
+      <button type="button" id="guardar-revision">Guardar revisión</button>
+    </div>
+  </main>
+
+</body>
+</html>
