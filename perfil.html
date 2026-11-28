@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi perfil · CalenDay</title>
+</head>
+<body>
+
+  <header id="encabezado">
+    <a href="inicio.html" id="logo">CalenDay.</a>
+
+    <form role="search" id="busqueda">
+      <label for="buscar" hidden>Buscar en tu semana</label>
+      <input type="search" id="buscar" name="buscar" placeholder="Buscar en tu semana...">
+    </form>
+
+    <time id="rango-semana">23 nov – 29 nov 2026</time>
+
+    <div id="usuario">
+      <span id="usuario-iniciales">FB</span>
+      <span id="usuario-nombre">Felix Beltrán</span>
+      <small>Mi espacio personal</small>
+    </div>
+  </header>
+
+  <aside id="menu-lateral">
+    <nav aria-label="Mi semana">
+      <h2>Mi semana</h2>
+      <ul>
+          <li><a href="inicio.html">Inicio</a></li>
+          <li><a href="perfil.html" aria-current="page">Perfil</a></li>
+          <li><a href="proposito.html">Propósito</a></li>
+          <li><a href="actividades.html">Actividades</a></li>
+          <li><a href="auditoria.html">Auditoría</a></li>
+          <li><a href="revision.html">Revisión</a></li>
+      </ul>
+    </nav>
+
+    <section id="lema">
+      <h3>Tu tiempo, con intención.</h3>
+      <p>Un pequeño paso cada día también es avanzar.</p>
+    </section>
+
+    <button type="button" id="cerrar-sesion">Cerrar sesión</button>
+  </aside>
+
+  <main id="contenido">
+    <p class="paso">Paso 1 de 5 · Tu punto de partida</p>
+    <h1>Mi perfil</h1>
+    <p class="subtitulo">Un punto de partida para organizar tu tiempo a tu manera.</p>
+
+    <section id="perfil">
+      <h2>Un espacio que habla de ti</h2>
+
+      <form id="form-perfil" novalidate>
+        <div>
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" value="Felix Beltrán" required>
+        </div>
+
+        <div>
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" value="felix@correo.com" required>
+        </div>
+
+        <div>
+          <label for="disponibilidad">Disponibilidad semanal (horas)</label>
+          <input type="number" id="disponibilidad" name="disponibilidad" value="40" min="0" max="168" required>
+          <p id="ayuda-disponibilidad">Tu agenda comienza los lunes. Planifica una semana a la vez, a tu ritmo.</p>
+        </div>
+
+        <div>
+          <label for="biografia">Biografía</label>
+          <textarea id="biografia" name="biografia" rows="4" maxlength="200"
+                    placeholder="Cuéntanos qué te mueve y qué quieres cuidar."></textarea>
+          <small id="contador-biografia">0/200 caracteres</small>
+        </div>
+
+        <p id="nota-privacidad">Tu perfil y tus planes son privados y se guardan en tu cuenta.</p>
+
+        <div id="mensajes-perfil" role="alert" aria-live="polite"></div>
+
+        <button type="submit" id="guardar-perfil">Guardar perfil</button>
+        <a href="proposito.html" id="siguiente">Siguiente: Propósito →</a>
+      </form>
+    </section>
+
+    <aside id="resumen-semana">
+      <h2>Tu semana en números</h2>
+      <dl>
+        <dt>Actividades</dt><dd id="num-actividades">0</dd>
+        <dt>Prioridades</dt><dd id="num-prioridades">0</dd>
+        <dt>Minutos planeados</dt><dd id="num-planeados">0</dd>
+        <dt>Minutos registrados</dt><dd id="num-registrados">0</dd>
+      </dl>
+    </aside>
+  </main>
+
+</body>
+</html>
