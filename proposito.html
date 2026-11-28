@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propósito y prioridades · CalenDay</title>
+</head>
+<body>
+
+  <header id="encabezado">
+    <a href="inicio.html" id="logo">CalenDay.</a>
+
+    <form role="search" id="busqueda">
+      <label for="buscar" hidden>Buscar en tu semana</label>
+      <input type="search" id="buscar" name="buscar" placeholder="Buscar en tu semana...">
+    </form>
+
+    <time id="rango-semana">23 nov – 29 nov 2026</time>
+
+    <div id="usuario">
+      <span id="usuario-iniciales">FB</span>
+      <span id="usuario-nombre">Felix Beltrán</span>
+      <small>Mi espacio personal</small>
+    </div>
+  </header>
+
+  <aside id="menu-lateral">
+    <nav aria-label="Mi semana">
+      <h2>Mi semana</h2>
+      <ul>
+        <li><a href="inicio.html">Inicio</a></li>
+          <li><a href="perfil.html" aria-current="page">Perfil</a></li>
+          <li><a href="proposito.html">Propósito</a></li>
+          <li><a href="actividades.html">Actividades</a></li>
+          <li><a href="auditoria.html">Auditoría</a></li>
+          <li><a href="revision.html">Revisión</a></li>
+      </ul>
+    </nav>
+
+    <section id="lema">
+      <h3>Tu tiempo, con intención.</h3>
+      <p>Un pequeño paso cada día también es avanzar.</p>
+    </section>
+
+    <button type="button" id="cerrar-sesion">Cerrar sesión</button>
+  </aside>
+
+  <main id="contenido">
+    <p class="paso">Paso 2 de 5 · Tu semana con intención</p>
+    <h1>Propósito y prioridades</h1>
+    <p class="subtitulo">Antes de llenar tu agenda, define lo que le da sentido.</p>
+
+    <section id="proposito">
+      <h2>¿Qué quieres cultivar esta semana?</h2>
+      <p>Una intención sencilla puede darle dirección a tus días.</p>
+
+      <label for="proposito-semanal">Propósito semanal</label>
+      <textarea id="proposito-semanal" name="proposito" rows="3"
+                placeholder="Esta semana quiero..."></textarea>
+    </section>
+
+    <section id="prioridades">
+      <h2>Tus prioridades</h2>
+      <span id="contador-prioridades">0 de 4</span>
+      <p>Elige entre 2 y 4. No todo tiene que ser una prioridad.</p>
+
+      <ol id="lista-prioridades"></ol>
+
+      <form id="form-prioridad" novalidate>
+        <label for="nueva-prioridad" hidden>Nueva prioridad</label>
+        <input type="text" id="nueva-prioridad" name="prioridad" placeholder="¿Qué es importante para ti?">
+        <button type="submit" id="agregar-prioridad">+ Agregar</button>
+      </form>
+
+      <div id="mensajes-prioridades" role="alert" aria-live="polite"></div>
+    </section>
+
+    <aside id="consejo">
+      <h2>Menos, pero con sentido</h2>
+      <p>Las prioridades no son una lista de tareas. Son las áreas de tu vida a las que quieres dedicar tiempo y atención.</p>
+    </aside>
+
+    <div id="acciones">
+      <button type="button" id="guardar-proposito">Guardar</button>
+      <a href="actividades.html" id="siguiente">Siguiente: Actividades →</a>
+    </div>
+  </main>
+
+</body>
+</html>
