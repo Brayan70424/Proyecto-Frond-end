@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · CalenDay</title>
+</head>
+<body>
+
+  <aside id="panel-marca">
+    <a href="login.html" id="logo">CalenDay.</a>
+
+    <p id="etiqueta-marca">Un espacio para lo importante</p>
+
+    <h1>Menos prisa.<br>Más <span class="acento">intención.</span></h1>
+
+    <p id="descripcion-marca">Tu tiempo es tuyo. Organiza tu semana, cuida tus prioridades y encuentra tu propio equilibrio.</p>
+
+    <p id="frase-marca">Planea. Observa. Aprende. Vuelve a empezar.</p>
+
+    <footer id="pie-marca">
+      <small>Tu tiempo, con intención.</small>
+      <small>CalenDay</small>
+    </footer>
+  </aside>
+
+  <main id="acceso">
+    <span id="etiqueta-espacio">Tu espacio personal</span>
+
+    <h2>Qué bueno verte de nuevo.</h2>
+    <p>Inicia sesión y dale intención a tu día.</p>
+
+    <form id="form-login" action="inicio.html" novalidate>
+      <div>
+        <label for="login-correo">Correo electrónico</label>
+        <input type="email" id="login-correo" name="correo" placeholder="tu@correo.com"
+               autocomplete="email" required>
+      </div>
+
+      <div>
+        <label for="login-clave">Contraseña</label>
+        <input type="password" id="login-clave" name="clave" placeholder="Mínimo 8 caracteres"
+               minlength="8" autocomplete="current-password" required>
+      </div>
+
+      <label for="mostrar-clave">
+        <input type="checkbox" id="mostrar-clave"> Mostrar contraseña
+      </label>
+
+      <div id="mensajes-login" role="alert" aria-live="polite"></div>
+
+      <button type="submit" id="iniciar-sesion">Iniciar sesión →</button>
+    </form>
+
+    <p id="registro">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
+
+    <p id="nota-privacidad">Tus planes son privados y se guardan en tu cuenta.</p>
+  </main>
+
+</body>
+</html>
