@@ -1,0 +1,105 @@
+#contenido {
+  grid-template-columns: 1fr 18rem;
+  align-items: start;
+}
+
+#perfil h2 {
+  margin-bottom: 1rem;
+}
+
+#form-perfil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+#form-perfil > div,
+#nota-privacidad,
+#mensajes-perfil {
+  width: 100%;
+}
+
+#form-perfil > div:nth-child(1),
+#form-perfil > div:nth-child(2) {
+  width: calc(50% - 0.5rem);
+}
+
+#form-perfil > div:nth-child(3) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1rem;
+}
+
+#ayuda-disponibilidad {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: end;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.75rem;
+  background-color: var(--color-acento-suave);
+  border-radius: 10px;
+}
+
+#biografia {
+  height: 5.5rem;
+}
+
+#contador-biografia {
+  display: block;
+  text-align: right;
+  font-size: 0.7rem;
+  color: var(--color-texto-suave);
+}
+
+#nota-privacidad {
+  font-size: 0.75rem;
+  color: var(--color-texto-suave);
+}
+
+#resumen-semana h2 {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+#resumen-semana dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+#resumen-semana dt,
+#resumen-semana dd {
+  padding: 0.75rem 0;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+#resumen-semana dt {
+  color: var(--color-texto-suave);
+}
+
+#resumen-semana dd {
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  #contenido {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  #form-perfil > div:nth-child(1),
+  #form-perfil > div:nth-child(2) {
+    width: 100%;
+  }
+
+  #form-perfil > div:nth-child(3) {
+    grid-template-columns: 1fr;
+  }
+
+  #ayuda-disponibilidad {
+    grid-column: auto;
+    grid-row: auto;
+    margin-top: 0.5rem;
+  }
+}
