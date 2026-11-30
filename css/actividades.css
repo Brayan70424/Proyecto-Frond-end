@@ -1,0 +1,171 @@
+#contenido {
+  grid-template-columns: 2fr 3fr;
+  grid-template-rows: auto auto auto auto auto 1fr;
+  align-items: start;
+}
+
+#nueva-actividad {
+  grid-column: 1;
+  grid-row: span 3;
+}
+
+#agenda,
+#listado,
+#acciones {
+  grid-column: 2;
+}
+
+#acciones {
+  justify-content: flex-end;
+}
+
+#nueva-actividad,
+#agenda,
+#listado {
+  min-width: 0;
+}
+
+#nueva-actividad h2 {
+  margin-bottom: 0.75rem;
+}
+
+#form-actividad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 0.9rem;
+}
+
+#form-actividad > * {
+  grid-column: 1 / 3;
+}
+
+#form-actividad > div:nth-child(2),
+#form-actividad > div:nth-child(3),
+#form-actividad > div:nth-child(4),
+#form-actividad > div:nth-child(5) {
+  grid-column: auto;
+}
+
+#act-notas {
+  height: 2.8rem;
+  resize: none;
+}
+
+#agregar-actividad {
+  justify-self: start;
+}
+
+#agenda {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+
+#agenda time {
+  font-size: 0.75rem;
+  color: var(--color-texto-suave);
+}
+
+#agenda-dias {
+  grid-column: 1 / 3;
+  margin-top: 0.6rem;
+}
+
+#agenda-dias li {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  column-gap: 0.9rem;
+  align-items: center;
+  padding: 0.3rem 0;
+  line-height: 1.2;
+  border-top: 1px solid var(--color-borde);
+}
+
+#agenda-dias strong {
+  grid-column: 1;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--color-texto-suave);
+}
+
+#agenda-dias span {
+  grid-column: 1;
+  justify-self: center;
+  padding: 0 0.3rem;
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+#agenda-dias p {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  font-size: 0.75rem;
+  color: var(--color-texto-suave);
+}
+
+#agenda-dias .hoy span {
+  color: #FFFFFF;
+  background-color: var(--color-acento);
+}
+
+#listado {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem 0.6rem;
+}
+
+#listado h2,
+#lista-actividades {
+  grid-column: 1 / 4;
+}
+
+#listado label {
+  grid-row: 2;
+  margin: 0;
+}
+
+#listado select,
+#listado input {
+  grid-row: 3;
+}
+
+@media (max-width: 900px) {
+  #contenido {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  #nueva-actividad,
+  #agenda,
+  #listado,
+  #acciones {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  #form-actividad {
+    grid-template-columns: 1fr;
+  }
+
+  #form-actividad > * {
+    grid-column: auto;
+  }
+
+  #listado {
+    grid-template-columns: 1fr;
+  }
+
+  #listado h2,
+  #lista-actividades {
+    grid-column: auto;
+  }
+
+  #listado label,
+  #listado select,
+  #listado input {
+    grid-row: auto;
+  }
+}
