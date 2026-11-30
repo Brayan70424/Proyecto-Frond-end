@@ -1,0 +1,170 @@
+#proposito-semanal {
+  grid-column: 1 / -1;
+  position: relative;
+  overflow: hidden;
+  min-height: 13rem;
+  padding: 1.6rem 2rem;
+  color: #FFFFFF;
+  background-color: var(--color-principal);
+  border-radius: 18px;
+}
+
+#proposito-semanal::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 3.5rem;
+  width: 10rem;
+  height: 10rem;
+  margin-top: -5rem;
+  background-image: url("../img/hoja-fondo.svg");
+  background-size: contain;
+}
+
+#contenido #proposito-semanal h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#proposito-semanal h2::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background-image: url("../img/hoja-blanco.svg");
+}
+
+#texto-proposito {
+  max-width: 36rem;
+  margin: 0.9rem 0 1.1rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+#revisar-proposito {
+  color: #24332F;
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+html.oscuro #revisar-proposito {
+  color: #171426;
+}
+
+#metricas {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+#metricas article {
+  position: relative;
+  min-height: 9rem;
+}
+
+#metricas article::before {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+#metricas h3 {
+  max-width: 7rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-texto-suave);
+}
+
+#metricas p {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
+
+#metricas strong {
+  font-size: 1.8rem;
+  color: var(--color-texto);
+}
+
+#metricas small {
+  font-size: 0.75rem;
+  color: var(--color-texto-suave);
+}
+
+#metrica-prioridades::before {
+  background-image: url("../img/objetivo-verde.svg");
+}
+
+#metrica-planeado::before {
+  background-color: var(--color-acento-suave);
+  background-image: url("../img/calendario-naranja.svg");
+}
+
+#metrica-registrado::before {
+  background-image: url("../img/reloj-verde.svg");
+}
+
+#metrica-recorrido::before {
+  background-color: var(--color-acento-suave);
+  background-image: url("../img/grafica-naranja.svg");
+}
+
+html.oscuro #metrica-prioridades::before {
+  background-image: url("../img/objetivo-lavanda.svg");
+}
+
+html.oscuro #metrica-planeado::before {
+  background-image: url("../img/calendario-lavanda.svg");
+}
+
+html.oscuro #metrica-registrado::before {
+  background-image: url("../img/reloj-lavanda.svg");
+}
+
+html.oscuro #metrica-recorrido::before {
+  background-image: url("../img/grafica-lavanda.svg");
+}
+
+@media (max-width: 900px) {
+  #metricas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  #proposito-semanal {
+    padding: 1.25rem;
+  }
+
+  #proposito-semanal::after {
+    top: auto;
+    right: -1.5rem;
+    bottom: -1.5rem;
+    margin-top: 0;
+  }
+
+  #texto-proposito {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 420px) {
+  #metricas article {
+    padding: 1rem;
+  }
+
+  #metricas h3 {
+    max-width: 5.5rem;
+  }
+
+  #metricas article::before {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+}
