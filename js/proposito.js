@@ -45,3 +45,33 @@ document.addEventListener("DOMContentLoaded", function () {
       botonEditar.addEventListener("click", function () {
         editarPrioridad(indice);
       });
+
+      botonEliminar.type = "button";
+      botonEliminar.textContent = "Eliminar";
+      botonEliminar.setAttribute("aria-label", `Eliminar prioridad ${indice + 1}`);
+       botonEliminar.addEventListener("click", function () {
+        eliminarPrioridad(indice);
+       });
+     
+       elemento.append(texto, botonEditar, botonEliminar);
+       listaPrioridades.appendChild(elemento);
+    });
+}
+    //Cambia el texto de una prioridad existente y guarda la lista actualizada
+    function editarPrioridad(indice){
+     const nuevoTexto = window.prompt("Escribe un nuevo texto de la prioridad: ", prioridades[indice]);
+
+    //Si se cancela, dejamos la prioridad como estaba
+    if(nuevoTexto === null)return;
+
+    const textoLimpio = nuevoTexto.trim();
+    if(textoLimpio === ""){
+        mensajes.textContent = "¡La prioridad no puede quedar vacia!";
+        return;
+    }
+
+    prioridades[indice] = textoLimpio;
+    mensajes.textContent = "Prioridad del dia actualizada";
+    mostrarPrioridades();
+    }
+});
