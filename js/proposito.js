@@ -74,4 +74,35 @@ document.addEventListener("DOMContentLoaded", function () {
     mensajes.textContent = "Prioridad del dia actualizada";
     mostrarPrioridades();
     }
+//Quitar la prioridad seleccionada y actualizar el almacenamiento local
+function eliminarPrioridad(indice){
+ prioridades.splice(indice,1);
+ mensajes.textContent = "Prioridad eliminada";
+ mostrarPrioridades();
+}
+
+ // Agrega prioridades válidas y evita que la lista supere el máximo de cuatro.
+  formularioPrioridad.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    mensajes.textContent = "";
+
+    const nuevaPrioridad = campoNuevaPrioridad.value.trim();
+    if (nuevaPrioridad === "") {
+      mensajes.textContent = "Escribe una prioridad antes de agregarla.";
+      return;
+    }
+
+    if (prioridades.length >= 4) {
+      mensajes.textContent = "Ya tienes cuatro prioridades. Elimina una antes de agregar otra.";
+      return;
+    }
+
+    prioridades.push(nuevaPrioridad);
+    campoNuevaPrioridad.value = "";
+    mensajes.textContent = "Prioridad agregada.";
+    guardarDatos();
+    mostrarPrioridades();
+  });
+
+
 });
