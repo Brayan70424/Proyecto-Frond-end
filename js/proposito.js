@@ -104,5 +104,19 @@ function eliminarPrioridad(indice){
     mostrarPrioridades();
   });
 
+  //Guarda el proposito semanal y exige que hay entre dos a cuatro prioridades
+  botonGuardar.addEventListener("click", function () {
+    mensajes.textContent = "";
 
+    if (prioridades.length < 2) {
+      mensajes.textContent = "Agrega al menos dos prioridades antes de guardar el propósito.";
+      return;
+    }
+
+    guardarDatos();
+    mensajes.textContent = "Propósito y prioridades guardados correctamente.";
+  });
+
+  // Mostramos cualquier información guardada al abrir la página.
+  mostrarPrioridades();
 });
