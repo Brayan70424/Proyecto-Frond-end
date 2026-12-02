@@ -43,4 +43,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const dia = String(fecha.getDate()).padStart(2, "0");
     return `${anio}-${mes}-${dia}`;
   }
+
+  // Devuelve las iniciales del nombre para el círculo de usuario.
+  function obtenerIniciales(nombre) {
+    return nombre
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map(function (palabra) {
+        return palabra.charAt(0).toUpperCase();
+      })
+      .join("");
+  }
   });
