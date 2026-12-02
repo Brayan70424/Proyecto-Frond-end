@@ -55,4 +55,14 @@ document.addEventListener("DOMContentLoaded", function () {
       })
       .join("");
   }
+
+  const nombre = perfil.nombre || sesion.nombre || "Mi espacio";
+  nombreUsuario.textContent = nombre;
+  saludoNombre.textContent = nombre;
+  inicialesUsuario.textContent = obtenerIniciales(nombre) || "CD";
+
+  
+  if (proposito.proposito) {
+    textoProposito.textContent = `“${proposito.proposito}”`;
+  }
   });
