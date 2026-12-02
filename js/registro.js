@@ -49,6 +49,13 @@ document.addEventListener("DOMContentLoaded", function () {
       };
       localStorage.setItem("calendayPerfil", JSON.stringify(perfil));
     }
+
+    localStorage.setItem("calendaySesion", JSON.stringify({
+      correo: correo,
+      nombre: nombre
+    }));
+    window.location.href = "perfil.html";
+
   });
 
   });
