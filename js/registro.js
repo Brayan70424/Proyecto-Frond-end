@@ -30,6 +30,13 @@ document.addEventListener("DOMContentLoaded", function () {
       mensajes.textContent = "Ya hay una cuenta registrada en este navegador. Inicia sesión.";
       return;
     }
+    
+    const cuenta = {
+      nombre: nombre,
+      correo: correo,
+      clave: clave
+    };
+    localStorage.setItem("calendayCuenta", JSON.stringify(cuenta));
 
   });
 
