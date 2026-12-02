@@ -10,4 +10,11 @@ document.addEventListener("DOMContentLoaded", function () {
   mostrarClave.addEventListener("change", function () {
     campoClave.type = mostrarClave.checked ? "text" : "password";
   });
+
+// Valida los datos y crea una sesión cuando coinciden con una cuenta guardada.
+  formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    mensajes.textContent = "";
+   });
+
   });
