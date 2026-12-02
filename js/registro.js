@@ -38,6 +38,17 @@ document.addEventListener("DOMContentLoaded", function () {
     };
     localStorage.setItem("calendayCuenta", JSON.stringify(cuenta));
 
+    if (!localStorage.getItem("calendayPerfil")) {
+      const perfil = {
+        nombre: nombre,
+        correo: correo,
+        disponibilidad: 40,
+        horasSueno: 8,
+        horasCompromisos: 8,
+        biografia: ""
+      };
+      localStorage.setItem("calendayPerfil", JSON.stringify(perfil));
+    }
   });
 
   });
