@@ -269,5 +269,26 @@ formulario.addEventListener("submit", function (evento) {
       return;
     }
 
+    const actividadNueva = {
+      id: String(Date.now()),
+      nombre: campoNombre.value.trim(),
+      fecha: campoFecha.value,
+      horaInicio: campoHoraInicio.value,
+      horaFin: campoHoraFin.value,
+      minutosPlaneados: minutosPlaneados,
+      minutosRegistrados: minutosRegistrados,
+      categoria: campoCategoria.value,
+      prioridad: campoPrioridad.value,
+      notas: campoNotas.value.trim()
+    };
+
+    actividades.push(actividadNueva);
+    guardarActividades();
+    actualizarPantalla();
+    formulario.reset();
+    prepararCampoFecha();
+    cargarPrioridades();
+    mensajes.textContent = "Actividad agregada a tu agenda.";
+  });
 
   });
