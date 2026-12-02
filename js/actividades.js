@@ -1,9 +1,3 @@
-/*
-  CalenDay - módulo de actividades y planificador semanal.
-  Registra actividades, valida horarios, detecta cruces y permite filtrar.
-  Los datos se guardan en el navegador con localStorage.
-*/
-
 document.addEventListener("DOMContentLoaded", function () {
   // Buscamos los controles y las áreas de contenido de la página.
   const formulario = document.getElementById("form-actividad");
