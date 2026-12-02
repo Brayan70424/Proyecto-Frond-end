@@ -133,7 +133,7 @@ return `${anio}-${mes}-${dia}`;
     }
   }
 
-   // Muestra las actividades de esta semana que coinciden con los filtros elegidos.
+   // Muestra las actividades de esta semana que coinciden con los filtros elegidos
   function mostrarActividades() {
     listaActividades.replaceChildren();
 
@@ -193,6 +193,12 @@ return `${anio}-${mes}-${dia}`;
       elemento.appendChild(botonEliminar);
       listaActividades.appendChild(elemento);
     });
+  }
+
+  // Actualiza juntas la agenda y la lista para que siempre muestren los mismos datos.
+  function actualizarPantalla() {
+    mostrarAgenda();
+    mostrarActividades();
   }
 
 
