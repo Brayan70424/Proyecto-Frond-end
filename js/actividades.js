@@ -30,4 +30,30 @@ const dia = String(fecha.getDate()).padStart(2, "0");
 return `${anio}-${mes}-${dia}`; 
 }
 
+// Obtiene el lunes y el domingo de la semana actual.
+  function obtenerSemanaActual() {
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const lunes = new Date(hoy);
+    const diasDesdeLunes = (hoy.getDay() + 6) % 7;
+    lunes.setDate(hoy.getDate() - diasDesdeLunes);
+
+    const domingo = new Date(lunes);
+    domingo.setDate(lunes.getDate() + 6);
+    return { lunes: lunes, domingo: domingo };
+  }
+
+  const semana = obtenerSemanaActual();
+  const fechaLunes = fechaComoTexto(semana.lunes);
+  const fechaDomingo = fechaComoTexto(semana.domingo);
+
+   // Muestra las fechas de lunes a domingo en el encabezado y en la agenda.
+  function mostrarRangoSemana() {
+    const opciones = { day: "numeric", month: "short" };
+    const inicio = new Intl.DateTimeFormat("es-CO", opciones).format(semana.lunes);
+    const fin = new Intl.DateTimeFormat("es-CO", opciones).format(semana.domingo);
+    const rango = `${inicio} - ${fin} ${semana.domingo.getFullYear()}`;
+    rangoSemana.textContent = rango;
+    rangoAgenda.textContent = rango;
+  }
   });
