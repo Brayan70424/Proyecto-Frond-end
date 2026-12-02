@@ -115,3 +115,12 @@
   align-items: center;
   padding: 0.3rem 0;
 }
+
+#compromisos {
+  padding: 0;
+  border: none;
+}
+
+#compromisos input {
+  width: 100%;
+}

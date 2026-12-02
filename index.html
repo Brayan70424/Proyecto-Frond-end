@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalenDay</title>
+  <script>
+    // Con sesión iniciada se abre Inicio; si no, el login.
+    if (localStorage.getItem("calendaySesion")) {
+      window.location.href = "inicio.html";
+    } else {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body>
+  <p><a href="login.html">Entrar a CalenDay</a></p>
+</body>
+</html>

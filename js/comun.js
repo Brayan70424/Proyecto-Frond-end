@@ -47,7 +47,39 @@ function mostrarSemana() {
     `${inicio} - ${fin} ${semana.domingo.getFullYear()}`;
 }
 
+// Muestra un aviso si una actividad de hoy empieza en los próximos 15 minutos.
+function revisarRecordatorio() {
+  const actividades = JSON.parse(localStorage.getItem("calendayActividades") || "[]");
+  const ahora = new Date();
+  const minutosAhora = ahora.getHours() * 60 + ahora.getMinutes();
+  let texto = "";
+
+  actividades.forEach(function (actividad) {
+    const partes = actividad.horaInicio.split(":");
+    const faltan = Number(partes[0]) * 60 + Number(partes[1]) - minutosAhora;
+
+    if (actividad.fecha === fechaComoTexto(ahora) && faltan > 0 && faltan <= 15) {
+      texto = `Recordatorio: "${actividad.nombre}" empieza en ${faltan} min.`;
+    }
+  });
+
+  const aviso = document.getElementById("recordatorio");
+  aviso.textContent = texto;
+  aviso.hidden = texto === "";
+}
+
+// Crea el espacio del aviso y lo revisa cada 30 segundos.
+function iniciarRecordatorio() {
+  const aviso = document.createElement("p");
+  aviso.id = "recordatorio";
+  aviso.setAttribute("role", "status");
+  document.body.appendChild(aviso);
+  revisarRecordatorio();
+  setInterval(revisarRecordatorio, 30000);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+  iniciarRecordatorio();
   mostrarUsuario();
   mostrarSemana();
 
