@@ -99,4 +99,10 @@ document.addEventListener("DOMContentLoaded", function () {
   if (auditoria) pasosCompletados += 1;
   if (revision) pasosCompletados += 1;
   valorRecorrido.textContent = String(pasosCompletados);
+
+  // Cierra la sesión local y devuelve a la pantalla de inicio de sesión.
+  botonCerrarSesion.addEventListener("click", function () {
+    localStorage.removeItem("calendaySesion");
+    window.location.href = "login.html";
+  });
   });
