@@ -255,5 +255,19 @@ formulario.addEventListener("submit", function (evento) {
       return;
     }
 
+    //dos actividades se cruzan cuando una empieza antes que termine la otra
+    const existeCruce = actividades.some(function (actividad) {
+      if (actividad.fecha !== campoFecha.value) return false;
+
+      const inicioExistente = horaEnMinutos(actividad.horaInicio);
+      const finExistente = horaEnMinutos(actividad.horaFin);
+      return inicio < finExistente && fin > inicioExistente;
+    });
+
+    if (existeCruce) {
+      mensajes.textContent = "Hay un cruce de horario ese día. Cambia la fecha o las horas.";
+      return;
+    }
+
 
   });
