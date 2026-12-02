@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const proposito = JSON.parse(localStorage.getItem("calendayProposito") || "{}");
   const actividadesGuardadas = JSON.parse(localStorage.getItem("calendayActividades") || "[]");
   const auditoria = localStorage.getItem("calendayAuditoria");
-  const revision = localStorage.getItem("calendayRevision");
+  const revision = JSON.parse(localStorage.getItem("calendayRevision") || "{}");
   const sesion = JSON.parse(localStorage.getItem("calendaySesion") || "{}");
   const actividades = Array.isArray(actividadesGuardadas) ? actividadesGuardadas : [];
 
@@ -50,6 +50,6 @@ document.addEventListener("DOMContentLoaded", function () {
   if (proposito.proposito && prioridades.length >= 2) pasosCompletados += 1;
   if (actividadesSemana.length > 0) pasosCompletados += 1;
   if (auditoria) pasosCompletados += 1;
-  if (revision) pasosCompletados += 1;
+  if (revision.semana === fechaLunes) pasosCompletados += 1;
   valorRecorrido.textContent = String(pasosCompletados);
 });

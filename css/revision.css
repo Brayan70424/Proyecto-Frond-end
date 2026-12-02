@@ -75,3 +75,29 @@
     grid-row: auto;
   }
 }
+
+#barras-prioridades article {
+  margin-top: 0.9rem;
+}
+
+#barras-prioridades h3 {
+  font-size: 0.85rem;
+}
+
+.barra {
+  height: 8px;
+  border-radius: 4px;
+}
+
+.barra.planeado {
+  background-color: var(--color-acento);
+}
+
+.barra.registrado {
+  background-color: var(--color-principal);
+}
+
+.aviso {
+  font-size: 0.75rem;
+  color: var(--color-acento);
+}
