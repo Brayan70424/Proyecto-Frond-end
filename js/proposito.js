@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     localStorage.setItem("calendayProposito", JSON.stringify(datos));
   }
-    //Este bloque de codigo acyualiza el contador y vuelve a dibujar la lista con sus botones
+    // Actualiza el contador y vuelve a dibujar la lista con sus botones.
     function mostrarPrioridades() {
     contadorPrioridades.textContent = `${prioridades.length} de 4`;
     listaPrioridades.replaceChildren();
@@ -71,12 +71,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     prioridades[indice] = textoLimpio;
-    mensajes.textContent = "Prioridad del dia actualizada";
+    guardarDatos();
+    mensajes.textContent = "Prioridad actualizada.";
     mostrarPrioridades();
     }
 //Quitar la prioridad seleccionada y actualizar el almacenamiento local
 function eliminarPrioridad(indice){
  prioridades.splice(indice,1);
+ guardarDatos();
  mensajes.textContent = "Prioridad eliminada";
  mostrarPrioridades();
 }

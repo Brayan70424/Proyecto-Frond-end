@@ -12,8 +12,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const tipoCampo = mostrarClave.checked ? "text" : "password";
     campoClave.type = tipoCampo;
     campoConfirmacion.type = tipoCampo;
+  });
 
- // Revisamos primero los campos obligatorios y el formato de correo del HTML.
+  // Al enviar el formulario se valida y se guarda la cuenta.
+  formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    mensajes.textContent = "";
+
+    // Revisamos primero los campos obligatorios y el formato de correo del HTML.
     if (!formulario.reportValidity()) return;
 
     const nombre = campoNombre.value.trim();
@@ -55,7 +61,5 @@ document.addEventListener("DOMContentLoaded", function () {
       nombre: nombre
     }));
     window.location.href = "perfil.html";
-
   });
-
-  });
+});
