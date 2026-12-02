@@ -56,4 +56,22 @@ return `${anio}-${mes}-${dia}`;
     rangoSemana.textContent = rango;
     rangoAgenda.textContent = rango;
   }
+
+  // Llena los selectores de prioridad con las prioridades creadas en el paso anterior.
+  function cargarPrioridades() {
+    const datosProposito = JSON.parse(localStorage.getItem("calendayProposito") || "{}");
+    const prioridades = Array.isArray(datosProposito.prioridades)
+      ? datosProposito.prioridades
+      : [];
+
+    campoPrioridad.replaceChildren(new Option("Selecciona una prioridad", ""));
+    filtroPrioridad.replaceChildren(new Option("Todas", ""));
+
+    prioridades.forEach(function (prioridad) {
+      campoPrioridad.add(new Option(prioridad, prioridad));
+      filtroPrioridad.add(new Option(prioridad, prioridad));
+});
+  }
+
+  
   });
