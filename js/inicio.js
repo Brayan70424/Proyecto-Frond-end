@@ -8,9 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const sesion = JSON.parse(localStorage.getItem("calendaySesion") || "{}");
   const actividades = Array.isArray(actividadesGuardadas) ? actividadesGuardadas : [];
 
-//Busca los elementos que se actualizan en el encabezado y el resumen 
- const nombreUsuario = document.getElementById("usuario-nombre");
-  const inicialesUsuario = document.getElementById("usuario-iniciales");
+  // Elementos del resumen que se actualizan.
   const saludoNombre = document.getElementById("saludo-nombre");
   const textoProposito = document.querySelector("#texto-proposito p");
   const valorPrioridades = document.getElementById("valor-prioridades");
@@ -18,50 +16,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const detallePlaneado = document.getElementById("detalle-planeado");
   const valorRegistrado = document.getElementById("valor-registrado");
   const valorRecorrido = document.getElementById("valor-recorrido");
-  const botonCerrarSesion = document.getElementById("cerrar-sesion");
 
-   // Obtiene las fechas del lunes y domingo de la semana actual.
-  function obtenerSemanaActual() {
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    const lunes = new Date(hoy);
-    lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+  saludoNombre.textContent = perfil.nombre || sesion.nombre || "Mi espacio";
 
-    const domingo = new Date(lunes);
-    domingo.setDate(lunes.getDate() + 6);
-    return {
-      lunes: fechaComoTexto(lunes),
-      domingo: fechaComoTexto(domingo),
-      fechaLunes: lunes,
-      fechaDomingo: domingo
-    };
-  }
-
-  function fechaComoTexto(fecha) {
-    const anio = fecha.getFullYear();
-    const mes = String(fecha.getMonth() + 1).padStart(2, "0");
-    const dia = String(fecha.getDate()).padStart(2, "0");
-    return `${anio}-${mes}-${dia}`;
-  }
-
-  // Devuelve las iniciales del nombre para el círculo de usuario.
-  function obtenerIniciales(nombre) {
-    return nombre
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map(function (palabra) {
-        return palabra.charAt(0).toUpperCase();
-      })
-      .join("");
-  }
-
-  const nombre = perfil.nombre || sesion.nombre || "Mi espacio";
-  nombreUsuario.textContent = nombre;
-  saludoNombre.textContent = nombre;
-  inicialesUsuario.textContent = obtenerIniciales(nombre) || "CD";
-
-  
   if (proposito.proposito) {
     textoProposito.textContent = `“${proposito.proposito}”`;
   }
@@ -69,15 +26,11 @@ document.addEventListener("DOMContentLoaded", function () {
   
   const prioridades = Array.isArray(proposito.prioridades) ? proposito.prioridades : [];
   const semana = obtenerSemanaActual();
-  const rangoSemana = document.getElementById("rango-semana");
-  const fechaInicio = new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "short" })
-    .format(semana.fechaLunes);
-  const fechaFin = new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "short" })
-    .format(semana.fechaDomingo);
-  rangoSemana.textContent = `${fechaInicio} - ${fechaFin} ${semana.fechaDomingo.getFullYear()}`;
+  const fechaLunes = fechaComoTexto(semana.lunes);
+  const fechaDomingo = fechaComoTexto(semana.domingo);
 
   const actividadesSemana = actividades.filter(function (actividad) {
-    return actividad.fecha >= semana.lunes && actividad.fecha <= semana.domingo;
+    return actividad.fecha >= fechaLunes && actividad.fecha <= fechaDomingo;
   });
 
   const minutosPlaneados = actividadesSemana.reduce(function (total, actividad) {
@@ -99,10 +52,4 @@ document.addEventListener("DOMContentLoaded", function () {
   if (auditoria) pasosCompletados += 1;
   if (revision) pasosCompletados += 1;
   valorRecorrido.textContent = String(pasosCompletados);
-
-  // Cierra la sesión local y devuelve a la pantalla de inicio de sesión.
-  botonCerrarSesion.addEventListener("click", function () {
-    localStorage.removeItem("calendaySesion");
-    window.location.href = "login.html";
-  });
-  });
+});

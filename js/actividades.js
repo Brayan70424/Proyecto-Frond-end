@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const campoNotas = document.getElementById("act-notas");
   const listaActividades = document.getElementById("lista-actividades");
   const agendaDias = document.getElementById("agenda-dias");
-  const rangoSemana = document.getElementById("rango-semana");
   const rangoAgenda = document.querySelector("#agenda > time");
   const mensajes = document.getElementById("mensajes-actividad");
   const filtroCategoria = document.getElementById("filtro-categoria");
@@ -21,27 +20,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // Cargamos la lista guardada o usamos una lista vacía al entrar por primera vez.
   let actividades = JSON.parse(localStorage.getItem("calendayActividades") || "[]");
   if (!Array.isArray(actividades)) actividades = [];
-
-  // Devuelve una fecha como AAAA-MM-DD usando la hora local del navegador.
-  function fechaComoTexto(fecha) {
-    const anio = fecha.getFullYear();
-    const mes = String(fecha.getMonth() + 1).padStart(2, "0");
-    const dia = String(fecha.getDate()).padStart(2, "0");
-    return `${anio}-${mes}-${dia}`;
-  }
-
-  // Obtiene el lunes y el domingo de la semana actual.
-  function obtenerSemanaActual() {
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    const lunes = new Date(hoy);
-    const diasDesdeLunes = (hoy.getDay() + 6) % 7;
-    lunes.setDate(hoy.getDate() - diasDesdeLunes);
-
-    const domingo = new Date(lunes);
-    domingo.setDate(lunes.getDate() + 6);
-    return { lunes: lunes, domingo: domingo };
-  }
 
   const semana = obtenerSemanaActual();
   const fechaLunes = fechaComoTexto(semana.lunes);
@@ -53,7 +31,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const inicio = new Intl.DateTimeFormat("es-CO", opciones).format(semana.lunes);
     const fin = new Intl.DateTimeFormat("es-CO", opciones).format(semana.domingo);
     const rango = `${inicio} - ${fin} ${semana.domingo.getFullYear()}`;
-    rangoSemana.textContent = rango;
     rangoAgenda.textContent = rango;
   }
 
