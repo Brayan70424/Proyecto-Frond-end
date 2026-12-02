@@ -12,6 +12,20 @@ document.addEventListener("DOMContentLoaded", function () {
     const tipoCampo = mostrarClave.checked ? "text" : "password";
     campoClave.type = tipoCampo;
     campoConfirmacion.type = tipoCampo;
+
+ // Revisamos primero los campos obligatorios y el formato de correo del HTML.
+    if (!formulario.reportValidity()) return;
+
+    const nombre = campoNombre.value.trim();
+    const correo = campoCorreo.value.trim().toLowerCase();
+    const clave = campoClave.value;
+
+    if (clave !== campoConfirmacion.value) {
+      mensajes.textContent = "Las contraseñas no coinciden.";
+      campoConfirmacion.focus();
+      return;
+    }
+
   });
 
   });
