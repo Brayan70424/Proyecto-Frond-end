@@ -65,4 +65,25 @@ document.addEventListener("DOMContentLoaded", function () {
   if (proposito.proposito) {
     textoProposito.textContent = `“${proposito.proposito}”`;
   }
+
+  
+  const prioridades = Array.isArray(proposito.prioridades) ? proposito.prioridades : [];
+  const semana = obtenerSemanaActual();
+  const rangoSemana = document.getElementById("rango-semana");
+  const fechaInicio = new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "short" })
+    .format(semana.fechaLunes);
+  const fechaFin = new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "short" })
+    .format(semana.fechaDomingo);
+  rangoSemana.textContent = `${fechaInicio} - ${fechaFin} ${semana.fechaDomingo.getFullYear()}`;
+
+  const actividadesSemana = actividades.filter(function (actividad) {
+    return actividad.fecha >= semana.lunes && actividad.fecha <= semana.domingo;
+  });
+
+  const minutosPlaneados = actividadesSemana.reduce(function (total, actividad) {
+    return total + Number(actividad.minutosPlaneados || 0);
+  }, 0);
+  const minutosRegistrados = actividadesSemana.reduce(function (total, actividad) {
+    return total + Number(actividad.minutosRegistrados || 0);
+  }, 0);
   });
