@@ -19,4 +19,21 @@ document.addEventListener("DOMContentLoaded", function () {
   const valorRegistrado = document.getElementById("valor-registrado");
   const valorRecorrido = document.getElementById("valor-recorrido");
   const botonCerrarSesion = document.getElementById("cerrar-sesion");
+
+   // Obtiene las fechas del lunes y domingo de la semana actual.
+  function obtenerSemanaActual() {
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const lunes = new Date(hoy);
+    lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+
+    const domingo = new Date(lunes);
+    domingo.setDate(lunes.getDate() + 6);
+    return {
+      lunes: fechaComoTexto(lunes),
+      domingo: fechaComoTexto(domingo),
+      fechaLunes: lunes,
+      fechaDomingo: domingo
+    };
+  }
   });
