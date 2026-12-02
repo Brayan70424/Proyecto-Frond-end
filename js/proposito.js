@@ -16,6 +16,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
  campoProposito.value = datosGuardados.proposito || "";
 
+  // Revisa si ya existe una prioridad con el mismo texto.
+  function estaRepetida(texto, indiceActual) {
+    return prioridades.some(function (prioridad, indice) {
+      return indice !== indiceActual && prioridad.toLowerCase() === texto.toLowerCase();
+    });
+  }
+
+  // Cambia el nombre de la prioridad en las actividades que la usaban.
+  function actualizarActividades(anterior, nueva) {
+    const actividades = JSON.parse(localStorage.getItem("calendayActividades") || "[]");
+    actividades.forEach(function (actividad) {
+      if (actividad.prioridad === anterior) actividad.prioridad = nueva;
+    });
+    localStorage.setItem("calendayActividades", JSON.stringify(actividades));
+  }
+
   // Guarda el propósito y las prioridades en un único registro del navegador.
   function guardarDatos() {
     const datos = {
@@ -70,6 +86,12 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    if (estaRepetida(textoLimpio, indice)) {
+      mensajes.textContent = "Ya tienes una prioridad con ese nombre.";
+      return;
+    }
+
+    actualizarActividades(prioridades[indice], textoLimpio);
     prioridades[indice] = textoLimpio;
     guardarDatos();
     mensajes.textContent = "Prioridad actualizada.";
@@ -77,9 +99,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 //Quitar la prioridad seleccionada y actualizar el almacenamiento local
 function eliminarPrioridad(indice){
+ if (!window.confirm("¿Eliminar esta prioridad?")) return;
+
+ actualizarActividades(prioridades[indice], "Sin prioridad");
  prioridades.splice(indice,1);
  guardarDatos();
- mensajes.textContent = "Prioridad eliminada";
+ mensajes.textContent = prioridades.length < 2
+   ? "Prioridad eliminada. Recuerda tener al menos dos."
+   : "Prioridad eliminada.";
  mostrarPrioridades();
 }
 
@@ -96,6 +123,11 @@ function eliminarPrioridad(indice){
 
     if (prioridades.length >= 4) {
       mensajes.textContent = "Ya tienes cuatro prioridades. Elimina una antes de agregar otra.";
+      return;
+    }
+
+    if (estaRepetida(nuevaPrioridad, -1)) {
+      mensajes.textContent = "Ya tienes una prioridad con ese nombre.";
       return;
     }
 

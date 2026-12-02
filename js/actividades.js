@@ -16,6 +16,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const filtroCategoria = document.getElementById("filtro-categoria");
   const filtroPrioridad = document.getElementById("filtro-prioridad");
   const filtroFecha = document.getElementById("filtro-fecha");
+  const campoBuscar = document.getElementById("buscar");
+  const botonGuardar = document.getElementById("agregar-actividad");
+  const botonCancelar = document.getElementById("cancelar-edicion");
+
+  // Guarda el id de la actividad que se está editando. Vacío si es nueva.
+  let idEditando = "";
 
   // Cargamos la lista guardada o usamos una lista vacía al entrar por primera vez.
   let actividades = JSON.parse(localStorage.getItem("calendayActividades") || "[]");
@@ -41,6 +47,11 @@ document.addEventListener("DOMContentLoaded", function () {
       ? datosProposito.prioridades
       : [];
 
+    if (prioridades.length < 2) {
+      mensajes.textContent = "Define al menos dos prioridades en la página Propósito.";
+    }
+
+    const filtroElegido = filtroPrioridad.value;
     campoPrioridad.replaceChildren(new Option("Selecciona una prioridad", ""));
     filtroPrioridad.replaceChildren(new Option("Todas", ""));
 
@@ -48,6 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
       campoPrioridad.add(new Option(prioridad, prioridad));
       filtroPrioridad.add(new Option(prioridad, prioridad));
     });
+    filtroPrioridad.value = filtroElegido;
   }
 
   // Prepara la fecha del formulario y limita la captura a la semana visible.
@@ -128,6 +140,10 @@ document.addEventListener("DOMContentLoaded", function () {
       .filter(function (actividad) {
         return !filtroFecha.value || actividad.fecha === filtroFecha.value;
       })
+      .filter(function (actividad) {
+        const texto = campoBuscar.value.trim().toLowerCase();
+        return actividad.nombre.toLowerCase().includes(texto);
+      })
       .sort(function (primera, segunda) {
         return primera.fecha.localeCompare(segunda.fecha) ||
           primera.horaInicio.localeCompare(segunda.horaInicio);
@@ -143,6 +159,8 @@ document.addEventListener("DOMContentLoaded", function () {
     actividadesFiltradas.forEach(function (actividad) {
       const elemento = document.createElement("li");
       const detalle = document.createElement("p");
+      const botonEditar = document.createElement("button");
+      const botonDuplicar = document.createElement("button");
       const botonEliminar = document.createElement("button");
       const fechaLegible = new Intl.DateTimeFormat("es-CO", {
         day: "numeric",
@@ -158,9 +176,31 @@ document.addEventListener("DOMContentLoaded", function () {
         elemento.appendChild(notas);
       }
 
+      botonEditar.type = "button";
+      botonEditar.textContent = "Editar";
+      botonEditar.addEventListener("click", function () {
+        llenarFormulario(actividad);
+        idEditando = actividad.id;
+        botonGuardar.textContent = "Guardar cambios";
+        botonCancelar.hidden = false;
+        mensajes.textContent = "Editando la actividad. Cambia lo que necesites y guarda.";
+      });
+
+      // Duplicar copia los datos en el formulario para cambiar solo la fecha o la hora.
+      botonDuplicar.type = "button";
+      botonDuplicar.textContent = "Duplicar";
+      botonDuplicar.addEventListener("click", function () {
+        limpiarFormulario();
+        llenarFormulario(actividad);
+        campoMinutosRegistrados.value = 0;
+        mensajes.textContent = "Copia lista. Cambia la fecha o las horas y agrégala.";
+      });
+
       botonEliminar.type = "button";
       botonEliminar.textContent = "Eliminar";
       botonEliminar.addEventListener("click", function () {
+        if (!window.confirm("¿Eliminar esta actividad?")) return;
+        if (idEditando === actividad.id) limpiarFormulario();
         actividades = actividades.filter(function (elementoActividad) {
           return elementoActividad.id !== actividad.id;
         });
@@ -168,10 +208,38 @@ document.addEventListener("DOMContentLoaded", function () {
         actualizarPantalla();
       });
 
-      elemento.appendChild(botonEliminar);
+      elemento.append(botonEditar, botonDuplicar, botonEliminar);
       listaActividades.appendChild(elemento);
     });
   }
+
+  // Pone en el formulario los datos de una actividad.
+  function llenarFormulario(actividad) {
+    campoNombre.value = actividad.nombre;
+    campoFecha.value = actividad.fecha;
+    campoHoraInicio.value = actividad.horaInicio;
+    campoHoraFin.value = actividad.horaFin;
+    campoMinutosRegistrados.value = actividad.minutosRegistrados;
+    campoCategoria.value = actividad.categoria;
+    campoPrioridad.value = actividad.prioridad;
+    campoNotas.value = actividad.notas;
+    prepararCampoFecha();
+    campoNombre.focus();
+  }
+
+  // Deja el formulario listo para una actividad nueva.
+  function limpiarFormulario() {
+    formulario.reset();
+    prepararCampoFecha();
+    idEditando = "";
+    botonGuardar.textContent = "+ Agregar actividad";
+    botonCancelar.hidden = true;
+  }
+
+  botonCancelar.addEventListener("click", function () {
+    limpiarFormulario();
+    mensajes.textContent = "";
+  });
 
   // Actualiza juntas la agenda y la lista para que siempre muestren los mismos datos.
   function actualizarPantalla() {
@@ -191,13 +259,18 @@ document.addEventListener("DOMContentLoaded", function () {
     const minutosPlaneados = fin - inicio;
     const minutosRegistrados = Number(campoMinutosRegistrados.value || 0);
 
+    if (campoNombre.value.trim() === "") {
+      mensajes.textContent = "Escribe el nombre de la actividad.";
+      return;
+    }
+
     if (minutosPlaneados <= 0) {
       mensajes.textContent = "La hora final debe ser posterior a la hora de inicio.";
       return;
     }
 
-    if (minutosRegistrados < 0) {
-      mensajes.textContent = "Los minutos registrados no pueden ser negativos.";
+    if (minutosRegistrados < 0 || minutosRegistrados > 1440) {
+      mensajes.textContent = "Los minutos registrados deben estar entre 0 y 1440.";
       return;
     }
 
@@ -208,7 +281,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Dos actividades se cruzan cuando una empieza antes de que termine la otra.
     const existeCruce = actividades.some(function (actividad) {
-      if (actividad.fecha !== campoFecha.value) return false;
+      if (actividad.fecha !== campoFecha.value || actividad.id === idEditando) return false;
 
       const inicioExistente = horaEnMinutos(actividad.horaInicio);
       const finExistente = horaEnMinutos(actividad.horaFin);
@@ -220,7 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
     const actividadNueva = {
-      id: String(Date.now()),
+      id: idEditando || String(Date.now()),
       nombre: campoNombre.value.trim(),
       fecha: campoFecha.value,
       horaInicio: campoHoraInicio.value,
@@ -232,18 +305,31 @@ document.addEventListener("DOMContentLoaded", function () {
       notas: campoNotas.value.trim()
     };
 
-    actividades.push(actividadNueva);
+    // Si se está editando, se reemplaza la actividad; si no, se agrega.
+    if (idEditando) {
+      actividades = actividades.map(function (actividad) {
+        return actividad.id === idEditando ? actividadNueva : actividad;
+      });
+      mensajes.textContent = "Cambios guardados.";
+    } else {
+      actividades.push(actividadNueva);
+      mensajes.textContent = "Actividad agregada a tu agenda.";
+    }
+
     guardarActividades();
+    limpiarFormulario();
     actualizarPantalla();
-    formulario.reset();
-    prepararCampoFecha();
-    cargarPrioridades();
-    mensajes.textContent = "Actividad agregada a tu agenda.";
   });
 
   filtroCategoria.addEventListener("change", mostrarActividades);
   filtroPrioridad.addEventListener("change", mostrarActividades);
   filtroFecha.addEventListener("change", mostrarActividades);
+
+  campoBuscar.addEventListener("input", mostrarActividades);
+
+  // Texto que se buscó desde otra página.
+  campoBuscar.value = localStorage.getItem("calendayBusqueda") || "";
+  localStorage.removeItem("calendayBusqueda");
 
   mostrarRangoSemana();
   cargarPrioridades();

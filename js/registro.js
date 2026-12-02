@@ -26,6 +26,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const correo = campoCorreo.value.trim().toLowerCase();
     const clave = campoClave.value;
 
+    if (nombre === "") {
+      mensajes.textContent = "Escribe tu nombre.";
+      return;
+    }
+
     if (clave !== campoConfirmacion.value) {
       mensajes.textContent = "Las contraseñas no coinciden.";
       campoConfirmacion.focus();
@@ -50,7 +55,8 @@ document.addEventListener("DOMContentLoaded", function () {
         correo: correo,
         disponibilidad: 40,
         horasSueno: 8,
-        horasCompromisos: 8,
+        horasCompromisos: 0,
+        compromisos: [],
         biografia: ""
       };
       localStorage.setItem("calendayPerfil", JSON.stringify(perfil));

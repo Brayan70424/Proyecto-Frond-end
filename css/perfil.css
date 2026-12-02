@@ -103,3 +103,15 @@
     margin-top: 0.5rem;
   }
 }
+
+#compromisos {
+  display: grid;
+  gap: 0.5rem;
+}
+
+#lista-compromisos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 0;
+}
