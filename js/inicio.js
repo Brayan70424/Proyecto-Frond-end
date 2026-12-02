@@ -86,4 +86,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const minutosRegistrados = actividadesSemana.reduce(function (total, actividad) {
     return total + Number(actividad.minutosRegistrados || 0);
   }, 0);
+
+  // Mostramos los minutos como horas para que coincidan con las tarjetas del HTML.
+  valorPrioridades.textContent = String(prioridades.length).padStart(2, "0");
+  valorPlaneado.textContent = (minutosPlaneados / 60).toFixed(1);
+  detallePlaneado.textContent = `${actividadesSemana.length} actividades con intención`;
+  valorRegistrado.textContent = (minutosRegistrados / 60).toFixed(1);
   });
