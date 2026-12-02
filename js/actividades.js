@@ -133,5 +133,67 @@ return `${anio}-${mes}-${dia}`;
     }
   }
 
+   // Muestra las actividades de esta semana que coinciden con los filtros elegidos.
+  function mostrarActividades() {
+    listaActividades.replaceChildren();
+
+    const actividadesFiltradas = actividades
+      .filter(function (actividad) {
+        return actividad.fecha >= fechaLunes && actividad.fecha <= fechaDomingo;
+      })
+      .filter(function (actividad) {
+        return !filtroCategoria.value || actividad.categoria === filtroCategoria.value;
+      })
+      .filter(function (actividad) {
+        return !filtroPrioridad.value || actividad.prioridad === filtroPrioridad.value;
+      })
+      .filter(function (actividad) {
+        return !filtroFecha.value || actividad.fecha === filtroFecha.value;
+      })
+      .sort(function (primera, segunda) {
+        return primera.fecha.localeCompare(segunda.fecha) ||
+          primera.horaInicio.localeCompare(segunda.horaInicio);
+      });
+
+    if (actividadesFiltradas.length === 0) {
+      const vacio = document.createElement("li");
+      vacio.textContent = "No hay actividades que coincidan con estos filtros.";
+      listaActividades.appendChild(vacio);
+      return;
+    }
+
+    actividadesFiltradas.forEach(function (actividad) {
+      const elemento = document.createElement("li");
+      const detalle = document.createElement("p");
+      const botonEliminar = document.createElement("button");
+      const fechaLegible = new Intl.DateTimeFormat("es-CO", {
+        day: "numeric",
+        month: "short"
+      }).format(new Date(`${actividad.fecha}T12:00:00`));
+
+      detalle.textContent = `${actividad.nombre} · ${fechaLegible} · ${actividad.horaInicio}-${actividad.horaFin} · ${actividad.minutosPlaneados} min planeados · ${actividad.minutosRegistrados} min registrados · Categoría ${actividad.categoria} · Prioridad: ${actividad.prioridad}`;
+      elemento.appendChild(detalle);
+
+      if (actividad.notas) {
+        const notas = document.createElement("p");
+        notas.textContent = `Nota: ${actividad.notas}`;
+        elemento.appendChild(notas);
+      }
+
+      botonEliminar.type = "button";
+      botonEliminar.textContent = "Eliminar";
+      botonEliminar.addEventListener("click", function () {
+        actividades = actividades.filter(function (elementoActividad) {
+          return elementoActividad.id !== actividad.id;
+        });
+        guardarActividades();
+        actualizarPantalla();
+      });
+
+      elemento.appendChild(botonEliminar);
+      listaActividades.appendChild(elemento);
+    });
+  }
+
 
   });
