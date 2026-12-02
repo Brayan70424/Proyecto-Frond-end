@@ -26,6 +26,11 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
+    if (localStorage.getItem("calendayCuenta")) {
+      mensajes.textContent = "Ya hay una cuenta registrada en este navegador. Inicia sesión.";
+      return;
+    }
+
   });
 
   });
