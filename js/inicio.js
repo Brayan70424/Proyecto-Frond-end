@@ -87,9 +87,16 @@ document.addEventListener("DOMContentLoaded", function () {
     return total + Number(actividad.minutosRegistrados || 0);
   }, 0);
 
-  // Mostramos los minutos como horas para que coincidan con las tarjetas del HTML.
   valorPrioridades.textContent = String(prioridades.length).padStart(2, "0");
   valorPlaneado.textContent = (minutosPlaneados / 60).toFixed(1);
   detallePlaneado.textContent = `${actividadesSemana.length} actividades con intención`;
   valorRegistrado.textContent = (minutosRegistrados / 60).toFixed(1);
+
+  let pasosCompletados = 0;
+  if (perfil.nombre) pasosCompletados += 1;
+  if (proposito.proposito && prioridades.length >= 2) pasosCompletados += 1;
+  if (actividadesSemana.length > 0) pasosCompletados += 1;
+  if (auditoria) pasosCompletados += 1;
+  if (revision) pasosCompletados += 1;
+  valorRecorrido.textContent = String(pasosCompletados);
   });
