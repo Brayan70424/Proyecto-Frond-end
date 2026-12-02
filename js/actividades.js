@@ -195,11 +195,65 @@ return `${anio}-${mes}-${dia}`;
     });
   }
 
-  // Actualiza juntas la agenda y la lista para que siempre muestren los mismos datos.
   function actualizarPantalla() {
     mostrarAgenda();
     mostrarActividades();
   }
+
+  // Revisa el formulario, evita cruces de horario y guarda una actividad válida.
+  formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    mensajes.textContent = "";
+
+    if (!formulario.reportValidity()) return;
+
+    const inicio = horaEnMinutos(campoHoraInicio.value);
+    const fin = horaEnMinutos(campoHoraFin.value);
+    const minutosPlaneados = fin - inicio;
+    const minutosRegistrados = Number(campoMinutosRegistrados.value || 0);
+
+    if (minutosPlaneados <= 0) {
+      mensajes.textContent = "La hora final debe ser posterior a la hora de inicio.";
+      return;
+    }
+
+    if (minutosRegistrados < 0) {
+      mensajes.textContent = "Los minutos registrados no pueden ser negativos.";
+      return;
+    }
+
+    if (campoFecha.value < fechaLunes || campoFecha.value > fechaDomingo) {
+      mensajes.textContent = "Elige una fecha dentro de la semana que aparece en la agenda.";
+      return;
+    }
+}
+
+//Revisa el formulario y evita cruces de horario y guarda una actividad valida
+formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault ();
+    mensajes.text = "";
+
+    if (!formulario.reportValidity()) return;
+
+    const inicio = horaEnMinutos(campoHoraInicio.value);
+    const fin = horaEnMinutos(campoHoraFin.value);
+    const minutosPlaneados = fin - inicio;
+    const minutosRegistrados = Number(campoMinutosRegistrados.value || 0);
+
+    if (minutosPlaneados <= 0) {
+      mensajes.textContent = "La hora final debe ser posterior a la hora de inicio.";
+      return;
+    }
+
+    if (minutosRegistrados < 0) {
+      mensajes.textContent = "Los minutos registrados no pueden ser negativos.";
+      return;
+    }
+
+    if (campoFecha.value < fechaLunes || campoFecha.value > fechaDomingo) {
+      mensajes.textContent = "Elige una fecha dentro de la semana que aparece en la agenda.";
+      return;
+    }
 
 
   });
