@@ -73,5 +73,21 @@ return `${anio}-${mes}-${dia}`;
 });
   }
 
-  
+  // Prepara la fecha del formulario y limita la captura a la semana visible.
+  function prepararCampoFecha() {
+    campoFecha.min = fechaLunes;
+    campoFecha.max = fechaDomingo;
+
+    if (!campoFecha.value || campoFecha.value < fechaLunes || campoFecha.value > fechaDomingo) {
+      campoFecha.value = fechaComoTexto(new Date());
+    }
+  }
+
+  //Convierte una hora hh:mm a minutos desde la medianoche para poder coparar
+  function horaMinutos(hora){
+    const partes = hora.split(":");
+    return Number(partes[0]) * 60 + Number(partes[1]);
+  }
+
+
   });
