@@ -1,3 +1,9 @@
+/*
+  CalenDay - módulo de actividades y planificador semanal.
+  Registra actividades, valida horarios, detecta cruces y permite filtrar.
+  Los datos se guardan en el navegador con localStorage.
+*/
+
 document.addEventListener("DOMContentLoaded", function () {
   // Buscamos los controles y las áreas de contenido de la página.
   const formulario = document.getElementById("form-actividad");
@@ -18,19 +24,19 @@ document.addEventListener("DOMContentLoaded", function () {
   const filtroPrioridad = document.getElementById("filtro-prioridad");
   const filtroFecha = document.getElementById("filtro-fecha");
 
-//Cargamos la lista guardada o usamos una lista vacia al entrar por primera vez
-let actividades = JSON.parse(localStorage.getItem("CalendayActividades") || "[]");
-if(!Array.isArray(actividades)) actividades = [];
+  // Cargamos la lista guardada o usamos una lista vacía al entrar por primera vez.
+  let actividades = JSON.parse(localStorage.getItem("calendayActividades") || "[]");
+  if (!Array.isArray(actividades)) actividades = [];
 
-//Este bloque de codigo devuelve una fecha como xxxx/dd/mm usando la hora local del navegador
-function fechaComoTexto(fecha) {
-const anio = fecha.getFullYear();
-const mes = String(fecha.getMonth() + 1).padStart(2, "0");
-const dia = String(fecha.getDate()).padStart(2, "0");
-return `${anio}-${mes}-${dia}`; 
-}
+  // Devuelve una fecha como AAAA-MM-DD usando la hora local del navegador.
+  function fechaComoTexto(fecha) {
+    const anio = fecha.getFullYear();
+    const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+    const dia = String(fecha.getDate()).padStart(2, "0");
+    return `${anio}-${mes}-${dia}`;
+  }
 
-// Obtiene el lunes y el domingo de la semana actual.
+  // Obtiene el lunes y el domingo de la semana actual.
   function obtenerSemanaActual() {
     const hoy = new Date();
     hoy.setHours(0, 0, 0, 0);
@@ -47,7 +53,7 @@ return `${anio}-${mes}-${dia}`;
   const fechaLunes = fechaComoTexto(semana.lunes);
   const fechaDomingo = fechaComoTexto(semana.domingo);
 
-   // Muestra las fechas de lunes a domingo en el encabezado y en la agenda.
+  // Muestra las fechas de lunes a domingo en el encabezado y en la agenda.
   function mostrarRangoSemana() {
     const opciones = { day: "numeric", month: "short" };
     const inicio = new Intl.DateTimeFormat("es-CO", opciones).format(semana.lunes);
@@ -70,7 +76,7 @@ return `${anio}-${mes}-${dia}`;
     prioridades.forEach(function (prioridad) {
       campoPrioridad.add(new Option(prioridad, prioridad));
       filtroPrioridad.add(new Option(prioridad, prioridad));
-});
+    });
   }
 
   // Prepara la fecha del formulario y limita la captura a la semana visible.
@@ -83,16 +89,17 @@ return `${anio}-${mes}-${dia}`;
     }
   }
 
-  //Convierte una hora hh:mm a minutos desde la medianoche para poder coparar
-  function horaMinutos(hora){
+  // Convierte una hora HH:MM a minutos desde la medianoche para poder compararla.
+  function horaEnMinutos(hora) {
     const partes = hora.split(":");
     return Number(partes[0]) * 60 + Number(partes[1]);
   }
 
-  //Guarda todas las actividades en el almacenamiento local del navegador.
+  // Guarda todas las actividades en el almacenamiento local del navegador.
   function guardarActividades() {
     localStorage.setItem("calendayActividades", JSON.stringify(actividades));
   }
+
   // Dibuja los siete días de la semana y muestra qué actividades tiene cada día.
   function mostrarAgenda() {
     agendaDias.replaceChildren();
@@ -133,7 +140,7 @@ return `${anio}-${mes}-${dia}`;
     }
   }
 
-   // Muestra las actividades de esta semana que coinciden con los filtros elegidos
+  // Muestra las actividades de esta semana que coinciden con los filtros elegidos.
   function mostrarActividades() {
     listaActividades.replaceChildren();
 
@@ -195,6 +202,7 @@ return `${anio}-${mes}-${dia}`;
     });
   }
 
+  // Actualiza juntas la agenda y la lista para que siempre muestren los mismos datos.
   function actualizarPantalla() {
     mostrarAgenda();
     mostrarActividades();
@@ -226,36 +234,8 @@ return `${anio}-${mes}-${dia}`;
       mensajes.textContent = "Elige una fecha dentro de la semana que aparece en la agenda.";
       return;
     }
-}
 
-//Revisa el formulario y evita cruces de horario y guarda una actividad valida
-formulario.addEventListener("submit", function (evento) {
-    evento.preventDefault ();
-    mensajes.text = "";
-
-    if (!formulario.reportValidity()) return;
-
-    const inicio = horaEnMinutos(campoHoraInicio.value);
-    const fin = horaEnMinutos(campoHoraFin.value);
-    const minutosPlaneados = fin - inicio;
-    const minutosRegistrados = Number(campoMinutosRegistrados.value || 0);
-
-    if (minutosPlaneados <= 0) {
-      mensajes.textContent = "La hora final debe ser posterior a la hora de inicio.";
-      return;
-    }
-
-    if (minutosRegistrados < 0) {
-      mensajes.textContent = "Los minutos registrados no pueden ser negativos.";
-      return;
-    }
-
-    if (campoFecha.value < fechaLunes || campoFecha.value > fechaDomingo) {
-      mensajes.textContent = "Elige una fecha dentro de la semana que aparece en la agenda.";
-      return;
-    }
-
-    //dos actividades se cruzan cuando una empieza antes que termine la otra
+    // Dos actividades se cruzan cuando una empieza antes de que termine la otra.
     const existeCruce = actividades.some(function (actividad) {
       if (actividad.fecha !== campoFecha.value) return false;
 
@@ -268,7 +248,6 @@ formulario.addEventListener("submit", function (evento) {
       mensajes.textContent = "Hay un cruce de horario ese día. Cambia la fecha o las horas.";
       return;
     }
-
     const actividadNueva = {
       id: String(Date.now()),
       nombre: campoNombre.value.trim(),
@@ -291,4 +270,12 @@ formulario.addEventListener("submit", function (evento) {
     mensajes.textContent = "Actividad agregada a tu agenda.";
   });
 
-  });
+  filtroCategoria.addEventListener("change", mostrarActividades);
+  filtroPrioridad.addEventListener("change", mostrarActividades);
+  filtroFecha.addEventListener("change", mostrarActividades);
+
+  mostrarRangoSemana();
+  cargarPrioridades();
+  prepararCampoFecha();
+  actualizarPantalla();
+});
