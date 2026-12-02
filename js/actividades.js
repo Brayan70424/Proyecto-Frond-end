@@ -89,5 +89,49 @@ return `${anio}-${mes}-${dia}`;
     return Number(partes[0]) * 60 + Number(partes[1]);
   }
 
+  //Guarda todas las actividades en el almacenamiento local del navegador.
+  function guardarActividades() {
+    localStorage.setItem("calendayActividades", JSON.stringify(actividades));
+  }
+  // Dibuja los siete días de la semana y muestra qué actividades tiene cada día.
+  function mostrarAgenda() {
+    agendaDias.replaceChildren();
+
+    for (let numeroDia = 0; numeroDia < 7; numeroDia += 1) {
+      const fecha = new Date(semana.lunes);
+      fecha.setDate(semana.lunes.getDate() + numeroDia);
+      const fechaTexto = fechaComoTexto(fecha);
+      const actividadesDelDia = actividades.filter(function (actividad) {
+        return actividad.fecha === fechaTexto;
+      });
+
+      const elemento = document.createElement("li");
+      const nombreDia = document.createElement("strong");
+      const numero = document.createElement("span");
+      const resumen = document.createElement("p");
+
+      nombreDia.textContent = new Intl.DateTimeFormat("es-CO", { weekday: "short" })
+        .format(fecha)
+        .replace(".", "");
+      numero.textContent = String(fecha.getDate());
+      elemento.dataset.fecha = fechaTexto;
+
+      if (fechaTexto === fechaComoTexto(new Date())) elemento.classList.add("hoy");
+
+      if (actividadesDelDia.length === 0) {
+        resumen.textContent = "Espacio para lo que surja";
+      } else {
+        resumen.textContent = actividadesDelDia
+          .map(function (actividad) {
+            return `${actividad.horaInicio} ${actividad.nombre}`;
+          })
+          .join(" · ");
+      }
+
+      elemento.append(nombreDia, numero, resumen);
+      agendaDias.appendChild(elemento);
+    }
+  }
+
 
   });
