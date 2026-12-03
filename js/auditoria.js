@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
   const semana = obtenerSemanaActual();
@@ -17,6 +18,8 @@ document.addEventListener("DOMContentLoaded", function () {
     { nombre: "trabajo", codigo: "B" },
     { nombre: "bienestar", codigo: "C" }
   ];
+
+  const formulario = document.getElementById("form-auditoria");
 
   function mostrarMinutos() {
 
@@ -49,6 +52,44 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
   }
+
+  function actualizarMeta(nombre) {
+
+    const decision = formulario.querySelector(
+      'input[name="decision-' + nombre + '"]:checked'
+    );
+
+    const bloqueMeta = document.getElementById("meta-" + nombre);
+    const campoMeta = document.getElementById("meta-" + nombre + "-min");
+
+    const mostrar = decision && decision.value === "reducir";
+
+    bloqueMeta.hidden = !mostrar;
+    campoMeta.required = Boolean(mostrar);
+
+    if (!mostrar) {
+      campoMeta.value = "";
+    }
+
+  }
+
+  categorias.forEach(function (categoria) {
+
+    const radios = formulario.querySelectorAll(
+      'input[name="decision-' + categoria.nombre + '"]'
+    );
+
+    radios.forEach(function (radio) {
+
+      radio.addEventListener("change", function () {
+        actualizarMeta(categoria.nombre);
+      });
+
+    });
+
+    actualizarMeta(categoria.nombre);
+
+  });
 
   mostrarMinutos();
 
